@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build outputs (if you're using a build tool)
+/dist
+/build
+/.next
+/out
+
+# Environment variables
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
