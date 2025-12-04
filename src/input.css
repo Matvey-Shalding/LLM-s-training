@@ -1,0 +1,329 @@
+@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* === THEME CONFIGURATION === */
+@theme {
+	--font-sans: 'Inter', system-ui, sans-serif;
+
+	/* Color Palette */
+	--color-slide-bg: #0f172a; /* Dark Blue Background */
+	--color-sidebar-bg: #1e293b; /* Sidebar Background */
+	--color-sidebar-hover: #334155; /* Sidebar Item Hover */
+	--color-sidebar-active: #1e40af; /* Active Marker Color */
+	--color-text-primary: #f1f5f9; /* Main Text (White-ish) */
+	--color-text-secondary: #94a8b8; /* Muted Text (Grey-ish) */
+	--color-text-accent: #38bdf8; /* Cyan Accent */
+
+	/* Animation */
+	--animate-fade-in-up: fadeInUp 0.6s ease-out forwards;
+}
+
+/* === BASE STYLES === */
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	overflow-x: hidden;
+	font-family: var(--font-sans);
+	background-color: var(--color-slide-bg);
+	color: var(--color-text-primary);
+}
+
+/* Components styles*/
+
+@layer components {
+	/* Layout: Individual Full-Screen Slide */
+	.slide-section {
+		@apply min-h-screen w-full flex items-center justify-center p-8 box-border border-b border-white/5;
+	}
+
+	/* Navigation Links */
+	.nav-item {
+		@apply relative z-20 block px-4 py-2.5 text-text-secondary text-[0.95rem] font-medium rounded-lg no-underline transition-colors duration-200;
+	}
+
+	.nav-item:hover {
+		@apply text-text-primary;
+	}
+
+	.nav-item.active {
+		@apply text-white font-semibold;
+	}
+
+	/* Section 1 */
+
+	.stage-box {
+		@apply px-8 py-6 rounded-2xl bg-slate-800/80 border border-white/10 flex flex-col items-center justify-center shadow-lg hover:scale-105 transition-all duration-300 min-w-[140px];
+	}
+	.stage-box.text-cyan-400:hover {
+		@apply border-cyan-500/50 bg-cyan-900/20 shadow-cyan-500/5;
+	}
+	.stage-box.text-purple-400:hover {
+		@apply border-purple-500/50 bg-purple-900/20 shadow-purple-500/5;
+	}
+	.stage-box.text-green-400:hover {
+		@apply border-green-500/50 bg-green-900/20 shadow-green-500/5;
+	}
+	.separator {
+		@apply w-16 h-px bg-white/20;
+	}
+
+	.hero-title {
+		@apply text-7xl font-extrabold tracking-tight leading-tight;
+		background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.1));
+	}
+
+	.hero-glow {
+		@apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-150;
+		background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+		filter: blur(60px);
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	/* Reuseable slide component */
+
+	.info-card {
+		/* Base Glass Style */
+		@apply bg-slate-800/30 rounded-xl p-6 text-left border border-white/5;
+
+		/* Animation Physics */
+		@apply transition-all! duration-150! !delay-0;
+
+		/* GPU Acceleration for smoothness */
+		will-change: transform, box-shadow, border-color;
+	}
+
+	/* HOVER STATE: Lift up + Cyan Glow + Shadow */
+	.info-card:hover {
+		@apply -translate-y-2 border-cyan-500/30 bg-slate-800/50;
+		box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.15); /* Cyan shadow */
+	}
+
+	/* ICON ANIMATION: When card is hovered, icon scales up */
+	.info-card:hover .card-icon-bg {
+		@apply transition-all duration-300 ease-out;
+		@apply scale-110 bg-white/10;
+	}
+	/* Typography Utilities */
+	.heading-xl {
+		@apply text-4xl md:text-5xl font-bold text-text-primary mb-8;
+	}
+
+	.slide-heading {
+		@apply text-3xl md:text-4xl font-bold text-text-primary mb-12;
+	}
+
+	.heading-card {
+		@apply font-bold text-text-primary text-lg mb-2;
+	}
+
+	.text-body {
+		@apply text-text-secondary text-sm leading-relaxed;
+	}
+}
+
+/* Add inside @layer components */
+
+/* === CUSTOM ANIMATIONS & MARKER === */
+/* Marker requires absolute positioning logic that is easier in raw CSS */
+@layer components {
+	/* --- SIDEBAR: GLASS PANEL DESIGN --- */
+	.sidebar-container {
+		/* Fixed position & Sizing */
+
+		/* Glassmorphism Effect */
+		background: linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+		backdrop-filter: blur(12px);
+		border-right: 1px solid rgba(255, 255, 255, 0.08);
+		box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3);
+	}
+
+	/* --- NAV ITEMS: INTERACTIVE LINKS --- */
+	.nav-item {
+		@apply relative z-20 block px-4 py-3 text-text-secondary text-[0.9rem] font-medium rounded-lg no-underline transition-all duration-300;
+		/* Subtle border for structure */
+		border: 1px solid transparent;
+	}
+
+	/* Hover State: Slide right slightly + light up */
+	.nav-item:hover {
+		@apply text-white bg-white/5 pl-6 border-white/5;
+	}
+
+	/* Active State: Glowing text + subtle gradient background */
+	.nav-item.active {
+		@apply text-white bg-gradient-to-r from-cyan-500/10 to-transparent border-white/5;
+		text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+	}
+}
+
+/* --- MARKER: NEON LASER STYLE --- */
+/* The marker is now a glowing vertical line on the left */
+#marker {
+	position: absolute;
+	width: 3px; /* Thin line */
+	height: 32px; /* JS updates this, but this is fallback */
+	border-radius: 4px;
+	pointer-events: none;
+	background-color: var(--color-sidebar-active);
+	box-shadow: rgba(34, 211, 238, 0.4);
+	z-index: 10;
+	top: 0;
+	opacity: 0;
+	/* Neon Glow */
+	/* Smooth Physics */
+	transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), height 0.2s ease;
+}
+
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.card {
+	@apply border-white border-solid border;
+}
+
+.typing-effect {
+	display: inline-block;
+	vertical-align: top;
+	width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	border-right: 3px solid #fff;
+	animation: typing 3.5s steps(22) forwards, blink 0.75s step-end infinite, hide-cursor 3.5s forwards;
+}
+
+@keyframes typing {
+	from {
+		width: 0;
+	}
+	to {
+		width: 15ch;
+	} /* exact length of "говорить как люди?" */
+}
+
+@keyframes blink {
+	50% {
+		border-color: transparent;
+	}
+}
+
+@keyframes hide-cursor {
+	to {
+		border-right-color: transparent;
+	}
+}
+
+/* Reusable utility */
+.flex-center {
+	@apply flex items-center justify-center;
+}
+
+/* Icon containers */
+.icon-card {
+	@apply size-16 rounded-2xl flex items-center justify-center mb-4 transition-colors;
+}
+.icon-card-primary {
+	@apply bg-slate-700/50 border border-slate-600 text-slate-300;
+}
+.icon-card-primary:hover {
+	@apply border-slate-400;
+}
+.icon-card-yellow {
+	@apply bg-yellow-500/10 border border-yellow-500/30 text-yellow-400;
+}
+.icon-card-yellow:hover {
+	@apply bg-yellow-500/20;
+}
+.icon-card-blue {
+	@apply bg-blue-500/20 border border-blue-500/50 text-blue-400 shadow-[0_0_30px_rgba(59,130,246,0.15)];
+}
+.icon-card-blue:hover {
+	@apply scale-105;
+	transition: transform 0.2s ease;
+}
+
+/* Card styles (renamed to avoid conflict with existing .info-card) */
+.process-card {
+	@apply p-6 rounded-xl border border-slate-700 bg-slate-800/30 backdrop-blur-sm;
+}
+.detail-card {
+	@apply p-6 rounded-xl border border-slate-700 bg-slate-800/30 backdrop-blur-sm;
+}
+
+.stat-card {
+	@apply p-8 rounded-2xl text-center transform transition-all! duration-300 hover:scale-105;
+}
+
+.stat-card-red {
+	@apply bg-gradient-to-br from-red-500/20 to-orange-500/5 border border-red-500/20;
+}
+.stat-card-red:hover {
+	@apply border-red-500/50 shadow-[0_8px_24px_-4px_rgba(239,68,68,0.25)];
+}
+
+.stat-card-blue {
+	@apply bg-gradient-to-br from-blue-500/20 to-cyan-500/5 border border-blue-500/20;
+}
+.stat-card-blue:hover {
+	@apply border-blue-500/50 shadow-[0_8px_24px_-4px_rgba(59,130,246,0.25)];
+}
+
+.stat-card-yellow {
+	@apply bg-gradient-to-br from-yellow-500/20 to-amber-500/5 border border-yellow-500/20;
+}
+.stat-card-yellow:hover {
+	@apply border-yellow-500/50 shadow-[0_8px_24px_-4px_rgba(234,179,8,0.25)];
+}
+
+.step-item {
+	@apply transition-all;
+}
+.step-dot {
+	@apply w-12 h-12 rounded-full bg-text-accent/20 flex items-center justify-center text-xl font-bold text-text-primary transition-all duration-300;
+}
+.step-line {
+	@apply h-1 w-16 bg-text-accent/30 transition-colors duration-300;
+}
+
+/* On hover over a dot: highlight only that one */
+.step-item:hover .step-dot {
+	@apply bg-text-accent/40 scale-110 shadow-[0_0_12px_rgba(255,255,255,0.25)];
+}
+/* Optional: slightly brighten adjacent lines when hovering a dot */
+.step-item:hover ~ .step-line,
+.step-item.prev-hover .step-line {
+	/* We can't easily target "previous" line in pure CSS without JS,
+		   so we'll keep lines unchanged for simplicity */
+}
+
+/* === CUSTOM SCROLLBAR === */
+/* For Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: #1e293b; /* color-slide-bg with transparency */
+	border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-sidebar-active);
+	border-radius: 4px;
+	border: 2px solid rgba(15, 23, 42, 0.8);
+}
